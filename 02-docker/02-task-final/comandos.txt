@@ -1,0 +1,21 @@
+Nome: Rogério Gapski da Silva
+Data: 26/10/2026
+Comandos utilizados:
+
+1. docker compose up --build -d
+- Builda a imagem, cria e inicializa o container
+
+2. docker compose ps
+- Lista os containers ativos do docker compose
+
+3. docker build --tag rogeriogapski/getting-started-todo-app .
+- Cria uma imagem com um nome atribuído na execução do comando 
+
+4. docker run --detach --name todo --publish 8080:3000 rogeriogapski/getting-started-todo-app
+- Cria um container a partir da minha imagem
+
+5. docker push rogeriogapski/getting-started-todo-app
+- Envia a imagem para o repositório remoto
+
+6. docker rm --force todo & docker compose down --volumes
+- Remove o contêiner independente e o ambiente de desenvolvimento
