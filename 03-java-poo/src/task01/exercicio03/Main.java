@@ -69,9 +69,12 @@ public class Main {
         }
 
         System.out.println("===================================");
+
         if (jogadores[0].estaVivo()) {
             System.out.println("Vencedor: " + jogadores[0].getNome());
-        } else {
+        }
+
+        else {
             System.out.println("Vencedor: " + jogadores[1].getNome());
         }
 

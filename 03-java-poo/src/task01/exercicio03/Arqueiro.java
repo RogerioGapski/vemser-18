@@ -25,7 +25,9 @@ public class Arqueiro extends Personagem {
             dano = dano * 2;
             System.out.println(getNome() + " acerta um crítico em " + alvo.getNome()
                     + " causando " + dano + " de dano.");
-        } else {
+        }
+
+        else {
             System.out.println(getNome() + " atira uma flecha em " + alvo.getNome()
                     + " causando " + dano + " de dano.");
         }

@@ -23,7 +23,9 @@ public class Mago extends Personagem {
             dano = 25 + (getNivel() * 3);
             System.out.println(getNome() + " lança uma bola de fogo em " + alvo.getNome()
                     + " causando " + dano + " de dano. (Mana restante: " + mana + ")");
-        } else {
+        }
+
+        else {
             dano = 10 + (getNivel() * 2);
             System.out.println(getNome() + " está sem mana e ataca com o cajado em "
                     + alvo.getNome() + " causando " + dano + " de dano.");
