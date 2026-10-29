@@ -25,7 +25,7 @@ public class Main {
 
         //Bloco de código para montagem de especificações de produto digital
         if (escolha == 1) {
-            System.out.print("Tamanho do arquivo: ");
+            System.out.print("Tamanho do arquivo em MB: ");
             int tamanhoMb = sc.nextInt();
             Produto produto = new ProdutoDigital("Livro digital do Star Wars", 30.00F, tamanhoMb);
 
@@ -38,7 +38,7 @@ public class Main {
         }
 
         //Bloco de código para montagem de especificações de produto fisico
-        if (escolha == 2) {
+        else if (escolha == 2) {
             System.out.print("Peso do produto em KG: ");
             double peso = sc.nextDouble();
             Produto produto = new ProdutoFisico("Geladeira", 500.00F, peso);
