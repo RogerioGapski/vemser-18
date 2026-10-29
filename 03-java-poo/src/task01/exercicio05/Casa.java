@@ -5,10 +5,7 @@ public class Casa extends Imovel {
     private double tamanhoQuintal;
     private boolean possuiPiscina;
 
-    public Casa(String endereco, double areaTotal,
-                double valorBaseAluguel, double tamanhoQuintal,
-                boolean possuiPiscina) {
-
+    public Casa(String endereco, double areaTotal, double valorBaseAluguel, double tamanhoQuintal, boolean possuiPiscina) {
         super(endereco, areaTotal, valorBaseAluguel);
         this.tamanhoQuintal = tamanhoQuintal;
         this.possuiPiscina = possuiPiscina;
