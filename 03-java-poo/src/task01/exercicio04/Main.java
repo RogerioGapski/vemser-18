@@ -41,7 +41,7 @@ public class Main {
         //Faz um do-while para operações na conta
         do {
             System.out.println("===================================");
-            System.out.println("Saldo: " + conta.getSaldo());
+            System.out.printf("Saldo R$ %.2f:%n", conta.getSaldo());
             System.out.println("1. Depositar\n2. Sacar\n3. Render (só poupança)\n0. Sair");
             opcao = sc.nextInt();
 
