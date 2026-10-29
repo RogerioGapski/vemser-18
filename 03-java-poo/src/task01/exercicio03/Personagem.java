@@ -1,6 +1,7 @@
 package task01.exercicio03;
 
 public class Personagem {
+
     private String nome;
     private int vida;
     private int nivel;

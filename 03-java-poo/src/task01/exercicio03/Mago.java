@@ -1,6 +1,7 @@
 package task01.exercicio03;
 
 public class Mago extends Personagem {
+
     private int mana;
 
     public Mago(String nome, int vida, int nivel, int mana) {

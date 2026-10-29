@@ -72,7 +72,7 @@ public class Main {
         for (Ingresso ingresso : ingressos) {
             System.out.println("\nEvento: " + ingresso.getNomeEvento());
             System.out.printf("Preço final: R$ %.2f%n", ingresso.calcularPrecoFinal());
-            System.out.print("------------------------------------------");
+            System.out.print("-------------------------------------------");
         }
 
         sc.close();

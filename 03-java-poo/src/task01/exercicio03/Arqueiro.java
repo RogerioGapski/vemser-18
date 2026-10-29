@@ -3,8 +3,9 @@ package task01.exercicio03;
 import java.util.Random;
 
 public class Arqueiro extends Personagem {
+
     private int chanceCritico; //de 0 a 100
-    private Random sorteio = new Random();
+    private Random sorteio = new Random(); // Permite gerar um número inteiro aleatório
 
     public Arqueiro(String nome, int vida, int nivel, int chanceCritico) {
         super(nome, vida, nivel);
