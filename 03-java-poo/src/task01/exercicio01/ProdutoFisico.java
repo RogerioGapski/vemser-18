@@ -27,11 +27,9 @@ public class ProdutoFisico extends Produto{
 
     @Override
     public float calcularPrecoFinal(){
-        if(peso >= 100){
-            this.taxaFrete = 20.00F;
-            return (getPrecoBase() + this.taxaFrete);
-        } else {
-            return getPrecoBase();
-        }
+        int blocos = (int) (peso / 100);
+        float freteTotal = 20.00F * blocos;
+
+        return getPrecoBase() + freteTotal;
     }
 }
