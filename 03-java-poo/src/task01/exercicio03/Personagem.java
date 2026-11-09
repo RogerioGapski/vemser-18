@@ -30,7 +30,9 @@ public class Personagem {
 
     //Diminuição de vida e validação de vida válida
     public void receberDano(int dano) {
-        vida = vida - dano;
+        if (dano > 0) {
+            vida = vida - dano;
+        }
 
         if (vida <= 0) {
             vida = 0;
