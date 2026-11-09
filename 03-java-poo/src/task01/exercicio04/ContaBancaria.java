@@ -37,7 +37,7 @@ public class ContaBancaria {
 
     //Diminuí o saldo e "saca" o valor
     public void sacar(double valor) {
-        if (valor > 0) {
+        if (valor > 0 && saldo > valor) {
             saldo = saldo - valor;
         }
 
