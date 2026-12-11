@@ -1,0 +1,575 @@
+/* O root define variáveis que o CSS pode usar, se tiver o -- antes é como se fosse uma "variável de ambiente" que só é 
+chamado com var(--nome), se estivesse sem é tratado como configuração global */
+:root {
+  --cor-primaria: #0a8f7a;
+  --cor-primaria-escura: #076b5c;
+  --cor-texto: #1f2933;
+  --cor-fundo: #ffffff;
+  --altura-cabecalho: 120px;
+
+  --cor-primaria-clara: #e6f4f1;
+  --cor-texto-suave: #52606d;
+  --cor-fundo-alt: #f5f7f8;
+  --largura-max: 1100px;
+  --raio: 12px;
+
+  /* Variáveis que o modo de alto contraste troca */
+  --cor-sobre-primaria: #ffffff;
+  --cor-rodape: #1f2933;
+  --cor-borda: #ccc;
+  --cor-foco: #1d4ed8;
+}
+
+/* Seleciona os pseudo-elementos (::before e ::after) e os elementos (*) e aplica as regras de box-sizing, margin e padding, faz um "reset" */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Configura tudo que está dentro da tag html para rolar suavemente */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  line-height: 1.6;
+  min-height: 100vh; /* Faz o rodapé ficar sempre no fim da tela, mesmo em páginas curtas */
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Faz a borda de foco ficar bem visível para quem navega só com o teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+}
+
+/* Barra de acessibilidade (A-, A+ e alto contraste) */
+.barra-acessibilidade {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 32px;
+  background: var(--cor-fundo-alt);
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 0.9rem;
+}
+
+.barra-acessibilidade button {
+  padding: 4px 12px;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 8px;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Botão ligado aria-pressed fica preenchido como true */
+.barra-acessibilidade button[aria-pressed="true"] {
+  background: var(--cor-primaria);
+  color: var(--cor-sobre-primaria);
+}
+
+.barra-acessibilidade button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cabecalho {
+  position: sticky; /* Faz o cabeçalho ficar fixo no topo da tela */
+  top: 0;
+  z-index: 100; /* Faz o cabeçalho ficar acima de outros elementos da página */
+  height: var(--altura-cabecalho);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px;
+  background: var(--cor-fundo);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Define a sombra do box do cabeçalho */
+}
+
+.logo img {
+  height: 100px;
+  width: auto;
+  display: block
+}
+
+.menu {
+  display: flex;
+  gap: 32px;
+}
+
+/* O "a" é somente os links de dentro do <nav> para não selecionar na caixa toda */
+.menu a {
+  position: relative;
+  text-decoration: none;
+  color: var(--cor-texto);
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+
+/* Cria a linha de baixo do link e define como ela é */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--cor-primaria);
+  transition: width 0.25s;
+}
+
+/* Faz o texto ficar verde quando o mouse está em cima */
+.menu a:hover,
+.menu a:focus-visible {
+  color: var(--cor-primaria);
+}
+
+/* Junta os dois códigos e faz a linha aparecer de pouco em pouco até chegar a 100% */
+.menu a:hover::after,
+.menu a:focus-visible::after {
+  width: 100%;
+}
+
+/* Faz o link da página atual ficar verde, em negrito e com a linha sempre aparecendo */
+.menu a[aria-current="page"] {
+  color: var(--cor-primaria);
+  font-weight: 700;
+}
+
+.menu a[aria-current="page"]::after {
+  width: 100%;
+}
+
+.alternar-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Configura como as linhas de abrir o menu vão ser */
+.alternar-menu span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  margin: 0 auto;
+  background: var(--cor-texto);
+  border-radius: 2px;
+  transition: transform 0.5s, opacity 0.3s;
+}
+
+/* Faz as linhas do menu se transformarem em um "X" de fechamento quando o menu estiver aberto */
+.alternar-menu[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.alternar-menu[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.alternar-menu[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Faz o link de pular para o conteúdo ficar escondido e só aparece ao apertar Tab */
+.pular-conteudo {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--cor-primaria);
+  color: var(--cor-sobre-primaria);
+  border-radius: var(--raio);
+  text-decoration: none;
+}
+
+.pular-conteudo:focus {
+  top: 16px;
+}
+
+/* Seções em geral */
+section {
+  padding: 80px 24px;
+}
+
+/* Centraliza o conteúdo das seções e limita a largura */
+section > * {
+  max-width: var(--largura-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Faz os parágrafos terem largura de leitura boa */
+section > p {
+  max-width: 65ch;
+}
+
+/* Faz as imagens decorativas ficarem centralizadas dentro das seções */
+section > img {
+    display: block;
+    max-width: 100%;
+    width: 480px;
+    height: auto;
+    margin: 32px auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+/* Como cada página tem um h1, ele usa o mesmo estilo do h2 */
+h1,
+h2 {
+  font-size: 2rem;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* Faz os links e os botões ficarem com cara de botão */
+#inicio a,
+article a,
+button[type="submit"] {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: var(--raio);
+  background: var(--cor-primaria);
+  color: var(--cor-sobre-primaria);
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#inicio a:hover,
+article a:hover,
+button[type="submit"]:hover {
+  background: var(--cor-primaria-escura);
+}
+
+#inicio {
+  background: var(--cor-primaria-clara);
+  text-align: center;
+  padding: 120px 24px;
+}
+
+#inicio h1 {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+#inicio p {
+  color: var(--cor-texto-suave);
+  font-size: 1.2rem;
+  margin-bottom: 32px;
+}
+
+#inicio a {
+  margin: 0 6px 12px;
+}
+
+#inicio a + a {
+  background: transparent;
+  color: var(--cor-primaria);
+  border: 2px solid var(--cor-primaria);
+}
+
+#inicio a + a:hover {
+  background: var(--cor-primaria);
+  color: var(--cor-sobre-primaria);
+}
+
+#sobre {
+  text-align: center;
+}
+
+#sobre p {
+  max-width: 65ch;
+  color: var(--cor-texto-suave);
+  margin-bottom: 40px;
+}
+
+#sobre ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+#sobre li {
+  background: var(--cor-fundo-alt);
+  padding: 24px 32px;
+  border-radius: var(--raio);
+  min-width: 200px;
+}
+
+#sobre li strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--cor-primaria);
+}
+
+/* Faz os 3 planos ficarem lado a lado */
+#planos {
+  background: var(--cor-fundo-alt);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  padding-left: max(24px, calc((100% - var(--largura-max)) / 2));
+  padding-right: max(24px, calc((100% - var(--largura-max)) / 2));
+}
+
+/* Faz o título e imagem ocupar a linha toda */
+#planos > h1,
+#planos > img {
+  grid-column: 1 / -1;
+}
+
+#planos article {
+  background: var(--cor-fundo);
+  border-radius: var(--raio);
+  padding: 32px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#planos article h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+#planos article ul {
+  padding-left: 20px;
+  flex-grow: 1;
+}
+
+#planos article a {
+  text-align: center;
+}
+
+footer {
+  background: var(--cor-rodape);
+  color: #fff;
+}
+
+footer a {
+  color: #fff;
+}
+
+/* Como no rodapé o fundo é escuro, faz a borda de foco ficar clara */
+footer :focus-visible {
+  outline-color: #fff;
+}
+
+footer section {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+#contato form {
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+#contato form div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Muda o estilo das dicas de preenchimento do formulário */
+#contato form small {
+  color: var(--cor-texto-suave);
+}
+
+#contato fieldset {
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#contato legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+#contato fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+}
+
+input[type="radio"] {
+  padding: 0;
+  accent-color: var(--cor-primaria);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 1px;
+}
+
+#contato address {
+  font-style: normal;
+  text-align: center;
+  color: var(--cor-texto-suave);
+}
+
+/* Mensagem que aparece depois de enviar o formulário */
+.mensagem-enviada {
+  text-align: center;
+  padding: 16px;
+  background: var(--cor-primaria);
+  color: var(--cor-sobre-primaria);
+  border-radius: var(--raio);
+}
+
+footer > p {
+  text-align: center;
+  padding: 24px;
+  color: #9aa5b1;
+  border-top: 1px solid #3e4c59;
+}
+
+/* Ativa o alto contraste */
+html.alto-contraste {
+  --cor-primaria: #ffe600;
+  --cor-primaria-escura: #ffffff;
+  --cor-primaria-clara: #000000;
+  --cor-texto: #ffffff;
+  --cor-texto-suave: #ffffff;
+  --cor-fundo: #000000;
+  --cor-fundo-alt: #000000;
+  --cor-sobre-primaria: #000000;
+  --cor-rodape: #000000;
+  --cor-borda: #ffffff;
+  --cor-foco: #ffe600;
+}
+
+/* Faz os cards ficarem com a borda aparecendo quando tiver com o fundo escuro */
+html.alto-contraste #sobre li,
+html.alto-contraste #servicos article,
+html.alto-contraste .cabecalho {
+  border: 1px solid #ffffff;
+}
+
+/* O @media cria um "css específico" para telas de menores que 768px (celulares e tablets) */
+@media (max-width: 768px) {
+  :root {
+    --altura-cabecalho: 80px;
+  }
+
+  .barra-acessibilidade {
+    padding: 8px 20px;
+  }
+
+  .cabecalho {
+    padding: 0 20px;
+  }
+
+  .logo img {
+    height: 60px;
+  }
+
+  .alternar-menu {
+    display: flex;
+  }
+
+  .menu {
+    position: absolute;
+    top: var(--altura-cabecalho);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--cor-fundo);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height 0.3s ease, visibility 0.3s;
+  }
+
+  .menu.aberto {
+    max-height: 400px;
+    visibility: visible;
+  }
+
+  .menu a {
+    padding: 16px 20px;
+    border-top: 1px solid var(--cor-borda);
+  }
+
+  .menu a::after {
+    display: none;
+  }
+
+  section {
+    padding: 56px 20px;
+  }
+
+  #inicio {
+    padding: 80px 20px;
+  }
+
+  #inicio h1 {
+    font-size: 1.8rem;
+  }
+
+  h1,
+  h2 {
+    font-size: 1.6rem;
+  }
+}

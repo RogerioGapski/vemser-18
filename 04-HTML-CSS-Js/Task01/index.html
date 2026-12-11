@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <title>Vittalis - Plano de Saúde</title>
+</head>
+<body>
+    <a href="#conteudo-principal" class="pular-conteudo">Pular para o conteúdo</a>
+    <!-- Barra de acessibilidade, aria-pressed diz ao leitor de tela se o botão está ligado ou desligado -->
+    <div class="barra-acessibilidade" role="group" aria-label="Recursos de acessibilidade">
+        <button type="button" id="fonte-menos" aria-label="Diminuir tamanho do texto">A-</button>
+        <button type="button" id="fonte-mais" aria-label="Aumentar tamanho do texto">A+</button>
+        <button type="button" id="alto-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+    <header class="cabecalho">
+        <a href="index.html" class="logo">
+            <img src="./img/logo_site.svg" alt="Vittalis - voltar ao início" width="200" height="100">
+        </a>
+        <button class="alternar-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="menu" id="menu" aria-label="Menu principal">
+            <a href="index.html" aria-current="page">Início</a>
+            <a href="planos.html">Planos</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
+    <main id="conteudo-principal">
+        <section id="inicio">
+            <h1>Cuidado para você e sua família</h1>
+            <p>Planos de saúde com preço acessível e atendimento ao redor de todo o Brasil.</p>
+            <a href="planos.html">Conheça nossos planos</a>
+            <a href="contato.html">Fale com nossa equipe</a>
+            <img src="./img/hero-familia.svg" alt="" width="480" height="360">
+        </section>
+        <section id="sobre">
+            <h2>Sobre a Vittalis</h2>
+            <p>
+                Há mais de 20 anos no mercado, a Vittalis é uma empresa de planos de saúde que tem como objetivo oferecer atendimento 
+                e ajuda para quem precisar, a ideia nasceu a partir de um programa da DBC Company chamado Vem Ser, que hoje temos como
+                patrocinadores e apoiadores oficiais do projeto.
+            </p>
+            <ul>
+                <li><strong>Beneficiários</strong>Qualquer pessoa que precise de cobertura de saúde</li>
+                <li><strong>Clínicas e Hospitais</strong>Nós temos clínicas e hospitais espalhados por todo o Brasil</li>
+                <li><strong>Horário de atendimento</strong>Nós atendemos 24 horas por dia</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <section>
+            <p><strong>Vittalis Planos de Saúde</strong> - Planos de saúde com preços acessíveis.</p>
+            <p><strong>Ouvidoria:</strong> <a href="tel:+558000000000">0800 000 0000</a> ou <a href="mailto:ouvidoria@vittalis.com.br">ouvidoria@vittalis.com.br</a></p>
+            <p><strong>Emergência 24 horas:</strong> <a href="tel:+555130000000">(51) 3000-0000</a></p>
+        </section>
+        <p><small>&copy; <span id="ano"></span> Vittalis Planos de Saúde. Todos os direitos reservados.</small></p>
+    </footer>
+    <script src="./js/script.js" defer></script>
+</body>
+</html>

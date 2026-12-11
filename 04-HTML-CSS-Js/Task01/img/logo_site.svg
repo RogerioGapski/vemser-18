@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="100%" height="100%">
+  <defs>
+    
+    <linearGradient id="vittalisLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B4F8A" />
+      <stop offset="50%" stop-color="#0089A7" />
+      <stop offset="100%" stop-color="#19B57A" />
+    </linearGradient>
+
+    
+    <mask id="logoCutoutMask">
+      <rect width="1120" height="340" fill="white" />
+      <path d="M 183 310 C 183 310 96 248 96 177 C 96 140 124 116 156 116 C 176 116 192 126 200 140 C 208 126 224 116 244 116 C 276 116 304 140 304 177 C 304 248 183 310 183 310 Z" fill="none" stroke="black" stroke-width="18" stroke-linejoin="round" />
+    </mask>
+  </defs>
+
+  
+  <g transform="translate(10, 0)">
+    
+    <g mask="url(#logoCutoutMask)">
+      <rect x="115" y="28" width="82" height="282" rx="18" fill="url(#vittalisLogoGrad)" />
+      <rect x="35" y="108" width="242" height="82" rx="18" fill="url(#vittalisLogoGrad)" />
+    </g>
+
+    
+    <path d="M 177 295 C 145 267 107 228 107 180 C 107 149 131 127 159 127 C 177 127 192 137 200 151 C 208 137 223 127 241 127 C 263 127 282 141 289 160 C 275 153 257 153 242 161 C 228 169 213 182 200 182 C 187 182 175 166 159 166 C 140 166 128 181 128 200 C 128 229 157 261 177 279 Z" fill="url(#vittalisLogoGrad)" />
+
+    
+    <path d="M 183 307 C 221 282 292 240 292 181 C 292 173 290 167 288 161 C 276 171 267 187 254 200 C 241 213 223 221 209 222 C 220 213 235 200 243 189 C 247 184 242 177 235 181 C 220 190 200 209 189 229 C 181 243 180 274 183 307 Z" fill="url(#vittalisLogoGrad)" />
+  </g>
+
+  
+  <g font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif">
+    
+    <text x="345" y="162" font-size="116" font-weight="800" fill="#0B4F8A" letter-spacing="4">VITTALIS</text>
+    
+    
+    <text x="349" y="218" font-size="44" font-weight="700" fill="#0089A7" letter-spacing="6.5">PLANO DE SAÚDE</text>
+    
+    
+    <text x="351" y="262" font-size="25" font-weight="500" fill="#1D5C85" letter-spacing="3.2">CUIDANDO DO SEU BEM-ESTAR</text>
+  </g>
+</svg>
