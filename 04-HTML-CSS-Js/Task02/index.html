@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TelaViva - Pesquisa de Filmes</title>
+  <meta name="description" content="Descubra o próximo filme da sua sessão no TelaViva. Pesquise títulos, confira sinopses e notas em português, salve sua lista de favoritos e indique no WhatsApp.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#131412">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.metahub.space">
+  <link rel="preload" as="image" href="https://images.metahub.space/poster/small/tt0317248/img" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Mono:wght@700&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" crossorigin="anonymous">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Mono:wght@700&family=Syne:wght@600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+  </noscript>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body id="topo">
+  <a href="#conteudo-principal" class="pular-conteudo">
+    Pular para o conteúdo principal
+  </a>
+
+  <div class="pagina-wrapper">
+    <aside aria-label="Controles de acessibilidade" class="barra-acessibilidade">
+      <div class="container barra-acessibilidade-interna">
+        <span class="barra-acessibilidade-rotulo">Acessibilidade</span>
+        <div class="grupo-acessibilidade" role="group" aria-label="Opções de leitura e contraste">
+          <button id="btn-diminuir-fonte" type="button" aria-label="Diminuir tamanho dos itens" class="btn-acessibilidade mono">
+            <span>A-</span>
+          </button>
+          <button id="btn-aumentar-fonte" type="button" aria-label="Aumentar tamanho dos itens" class="btn-acessibilidade mono">
+            <span>A+</span>
+          </button>
+          <button id="btn-contraste" type="button" aria-pressed="false" class="btn-acessibilidade">
+            <svg class="icone-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3v18"></path>
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+            </svg>
+            <span>Contraste</span>
+          </button>
+          <button id="btn-preto-branco" type="button" aria-pressed="false" class="btn-acessibilidade">
+            <svg class="icone-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <path d="M3 21L21 3"></path>
+            </svg>
+            <span>P&amp;B</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <header class="cabecalho">
+      <div class="container cabecalho-interno">
+        <a href="#topo" class="marca-logo">
+          <span class="marca-icone">
+            <svg class="icone-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M2 8h20"></path>
+              <path d="M7 4v4"></path>
+              <path d="M12 4v4"></path>
+              <path d="M17 4v4"></path>
+            </svg>
+          </span>
+          <span class="marca-texto">TelaViva</span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="navegacao">
+          <a href="#indicacoes" class="btn-pill nav-link-indicacoes">
+            <span>Indicações</span>
+          </a>
+          <a href="#minha-lista" class="btn-pill nav-link-lista">
+            <svg class="icone-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Lista (<span id="contador-favoritos" class="tabular-nums">0</span>)</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="conteudo-principal conteudo-escalavel">
+      <div class="container pilha-secoes">
+
+        <section aria-labelledby="titulo-hero" class="secao-hero">
+          <div class="hero-cabecalho">
+            <h1 id="titulo-hero" class="hero-titulo">
+              Descubra o próximo filme da sua sessão.
+            </h1>
+            <p class="hero-subtitulo">
+              Encontre filmes por título, confira sinopses e notas em português, indique para seus amigos no WhatsApp e monte sua lista de favoritos.
+            </p>
+          </div>
+
+          <form id="form-busca-tmdb" role="search" class="busca-form">
+            <label for="campo-busca" class="sr-only">Pesquisar filme por título</label>
+            <input id="campo-busca" type="search" placeholder="Ex: Cidade de Deus, Duna, Interestelar..." class="busca-input">
+            <button id="btn-buscar-tmdb" type="submit" aria-label="Buscar filme" class="btn-acao-contraste btn-buscar">
+              <svg class="icone-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <span class="btn-buscar-texto">Buscar</span>
+            </button>
+          </form>
+
+          <div id="bloco-historico" class="bloco-historico" aria-label="Buscas recentes" hidden>
+            <span class="historico-rotulo">Recentes:</span>
+            <ul id="lista-historico" role="list" class="lista-historico"></ul>
+          </div>
+        </section>
+
+        <section id="indicacoes" aria-labelledby="titulo-vitrine" class="secao-indicacoes">
+          <div class="indicacoes-topo">
+            <h2 id="titulo-vitrine" class="titulo-secao-lg">
+              Indicações de Filmes
+            </h2>
+
+            <div class="chips-filtro" role="group" aria-label="Filtrar indicações por nota ou gênero">
+              <button type="button" data-filtro="todos" aria-pressed="true" class="btn-filtro">
+                <span>Populares</span>
+              </button>
+              <button type="button" data-filtro="maior-nota" aria-pressed="false" class="btn-filtro">
+                <svg class="icone-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>Maior Nota</span>
+              </button>
+              <button type="button" data-filtro="nacional" aria-pressed="false" class="btn-filtro">
+                <span>Cinema Nacional</span>
+              </button>
+              <button type="button" data-filtro="ficcao" aria-pressed="false" class="btn-filtro">
+                <span>Ficção &amp; Aventura</span>
+              </button>
+              <button type="button" data-filtro="drama" aria-pressed="false" class="btn-filtro">
+                <span>Drama</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="status-vitrine" aria-live="polite" class="status-vitrine">
+            Exibindo 3 filmes selecionados.
+          </p>
+
+          <div id="lista-filmes" class="vitrine-grid"></div>
+        </section>
+
+        <section id="minha-lista" aria-labelledby="titulo-favoritos" class="superficie-acessivel painel-secao">
+          <div class="lista-cabecalho">
+            <div class="cabecalho-texto-pilha">
+              <h2 id="titulo-favoritos" class="titulo-secao-md">
+                Minha lista salva
+              </h2>
+              <p class="texto-suave-md">
+                Seus filmes salvos ficam guardados neste navegador via localStorage.
+              </p>
+            </div>
+            <button id="btn-limpar-lista" type="button" class="btn-limpar-lista">
+              <span>Limpar</span>
+            </button>
+          </div>
+
+          <ul id="lista-favoritos" role="list" class="lista-favoritos"></ul>
+        </section>
+
+        <section id="novidades-generos" aria-labelledby="titulo-novidades" class="superficie-acessivel painel-secao">
+          <div class="cabecalho-texto-pilha">
+            <h2 id="titulo-novidades" class="titulo-secao-md">
+              Receba indicações por gênero
+            </h2>
+            <p class="texto-suave-md">
+              Preencha seus dados e marque os gêneros do seu interesse para receber novidades e novas indicações.
+            </p>
+          </div>
+
+          <form id="form-atualizacoes" action="#" method="post" autocomplete="on" class="form-atualizacoes" novalidate>
+            <div class="form-grid">
+              <div class="campo-grupo">
+                <label for="cadastro-nome" class="campo-rotulo">
+                  Nome completo <span aria-hidden="true">*</span>
+                </label>
+                <input id="cadastro-nome" name="name" type="text" required autocomplete="name" placeholder="Ex: Maria Silva" class="campo-input">
+              </div>
+
+              <div class="campo-grupo">
+                <label for="cadastro-email" class="campo-rotulo">
+                  E-mail <span aria-hidden="true">*</span>
+                </label>
+                <input id="cadastro-email" name="email" type="email" required autocomplete="email" placeholder="Ex: maria@email.com" class="campo-input">
+              </div>
+
+              <div class="campo-grupo campo-telefone-grupo">
+                <label for="cadastro-telefone" class="campo-rotulo">
+                  Número de telefone (opcional)
+                </label>
+                <input id="cadastro-telefone" name="tel" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel" placeholder="Ex: (11) 99999-9999" class="campo-input">
+              </div>
+            </div>
+
+            <fieldset class="fieldset-generos">
+              <legend class="legenda-generos">
+                Gêneros de interesse <span aria-hidden="true">*</span>
+              </legend>
+              <div class="generos-grid">
+                <label class="superficie-acessivel checkbox-card">
+                  <input type="checkbox" name="generos" value="Ação">
+                  <span>Ação</span>
+                </label>
+                <label class="superficie-acessivel checkbox-card">
+                  <input type="checkbox" name="generos" value="Comédia">
+                  <span>Comédia</span>
+                </label>
+                <label class="superficie-acessivel checkbox-card">
+                  <input type="checkbox" name="generos" value="Drama">
+                  <span>Drama</span>
+                </label>
+                <label class="superficie-acessivel checkbox-card">
+                  <input type="checkbox" name="generos" value="Ficção Científica">
+                  <span>Ficção Científica</span>
+                </label>
+                <label class="superficie-acessivel checkbox-card">
+                  <input type="checkbox" name="generos" value="Cinema Nacional">
+                  <span>Cinema Nacional</span>
+                </label>
+                <label class="superficie-acessivel checkbox-card">
+                  <input type="checkbox" name="generos" value="Suspense">
+                  <span>Suspense</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-rodape">
+              <button type="submit" class="btn-acao-contraste btn-primario-pill">
+                <svg class="icone-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span>Quero receber atualizações</span>
+              </button>
+              <p id="status-cadastro" aria-live="polite" class="texto-suave-md"></p>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape-interno">
+        <p class="texto-suave-md">
+          TelaViva © <span id="ano-atual">2026</span> — Seu guia rápido para descobrir, salvar e indicar filmes.
+        </p>
+        <a href="#topo" class="link-topo">
+          <span>Voltar ao topo</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./js/script.js" defer></script>
+</body>
+</html>
