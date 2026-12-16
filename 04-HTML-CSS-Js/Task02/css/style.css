@@ -22,7 +22,9 @@
   --transicao: 120ms ease-out;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -40,7 +42,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, p, ul, fieldset {
+h1,
+h2,
+h3,
+p,
+ul,
+fieldset {
   margin: 0;
   padding: 0;
 }
@@ -54,7 +61,8 @@ fieldset {
   min-width: 0;
 }
 
-button, input {
+button,
+input {
   font: inherit;
   color: inherit;
 }
@@ -1108,7 +1116,10 @@ body.alto-contraste *:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
