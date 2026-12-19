@@ -1,69 +1,85 @@
-import Image from "next/image";
+import { ArrowRight, ArrowRightLeft, Layers, Zap } from "lucide-react";
+import { CartaoTopico } from "@/componentes/conteudo/CartaoTopico";
+import { BotaoLink } from "@/componentes/interface/BotaoLink";
+import { CodigoInline } from "@/componentes/interface/CodigoInline";
+import { PainelCodigo } from "@/componentes/interface/PainelCodigo";
+import { Selo } from "@/componentes/interface/Selo";
+import { ARVORE_DE_ROTAS } from "@/dados/trechos-de-codigo";
+import { ITENS_MENU, ROTAS } from "@/utilitarios/site";
 
-export default function Home() {
+export default function PaginaInicial() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex flex-col gap-section">
+      <section className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
+        <div className="flex flex-col gap-gutter-md lg:col-span-7">
+          <p className="self-start rounded-full border border-outline-variant bg-surface-container px-gutter-md py-gutter-xs font-code text-label-sm text-primary">
+            Rota Inicial: {ROTAS.inicio}
           </p>
+
+          <h1 className="font-headline text-display-lg-mobile text-balance text-on-surface md:text-display-lg">
+            Fundamentos de React, Vite e Next.js
+          </h1>
+
+          <div className="pt-gutter-sm">
+            <BotaoLink href={ROTAS.transpilacao} iconeFim={ArrowRight}>
+              Explorar Transpilação TS → JS
+            </BotaoLink>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <PainelCodigo
+          className="lg:col-span-5"
+          titulo="Estrutura de Rotas (App Router)"
+          selo={
+            <Selo tom="primario" variante="solido">
+              {ITENS_MENU.length} rotas
+            </Selo>
+          }
+          codigo={ARVORE_DE_ROTAS}
+        />
+      </section>
+
+      <section aria-labelledby="topicos" className="flex flex-col gap-gutter-lg">
+        <h2 id="topicos" className="font-headline text-headline-md text-on-surface">
+          Tópicos
+        </h2>
+
+        <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-3">
+          <CartaoTopico
+            selo="Compilação"
+            titulo="Transpilação TS → JS"
+            icone={ArrowRightLeft}
+            href={ROTAS.transpilacao}
+            tom="primario"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Como o compilador remove anotações de tipo, interfaces e generics do TypeScript para
+            emitir JavaScript executável no navegador.
+          </CartaoTopico>
+
+          <CartaoTopico
+            selo="Vite"
+            titulo="React Puro em Vite"
+            icone={Zap}
+            href={ROTAS.reactVite}
+            tom="sucesso"
           >
-            Documentation
-          </a>
+            Estrutura de pastas no Vite, papel do <CodigoInline>React DOM</CodigoInline> na
+            montagem da árvore e detalhes do <CodigoInline>React Router</CodigoInline> (versão,
+            uso e fabricante).
+          </CartaoTopico>
+
+          <CartaoTopico
+            selo="Full-Stack"
+            titulo="Estrutura do Next.js"
+            icone={Layers}
+            href={ROTAS.nextjs}
+            tom="secundario"
+          >
+            Diferenças práticas entre App Router e Page Router, além do modelo mental de Server
+            Components e Client Components.
+          </CartaoTopico>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
